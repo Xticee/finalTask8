@@ -78,6 +78,11 @@ func (s ParcelStore) GetByClient(client int) ([]Parcel, error) {
 		row.Scan(&buf.Number, &buf.Client, &buf.Status, &buf.Address, &buf.CreatedAt)
 		res = append(res, buf)
 	}
+	err = row.Err()
+	if err != nil {
+		fmt.Println(err)
+		return nil, err
+	}
 
 	return res, nil
 }

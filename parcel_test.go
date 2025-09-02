@@ -44,17 +44,13 @@ func TestAddGetDelete(t *testing.T) {
 
 	newParcel, err := store.Get(parcel.Number)
 	require.NoError(t, err)
-	require.Equal(t, parcel.Number, newParcel.Number)
-	require.Equal(t, parcel.Client, newParcel.Client)
-	require.Equal(t, parcel.Status, newParcel.Status)
-	require.Equal(t, parcel.Address, newParcel.Address)
-	require.Equal(t, parcel.CreatedAt, newParcel.CreatedAt)
+	require.Equal(t, parcel, newParcel)
 
 	err = store.Delete(parcel.Number)
 	require.NoError(t, err)
 
 	_, err = store.Get(parcel.Number)
-	require.True(t, err == sql.ErrNoRows)
+	require.ErrorIs(t, sql.ErrNoRows, err)
 }
 
 // TestSetAddress проверяет обновление адреса
@@ -147,11 +143,8 @@ func TestGetByClient(t *testing.T) {
 
 	// check
 	for _, parcel := range storedParcels {
+		_, ok := parcelMap[parcel.Number]
+		require.True(t, ok)
 		require.Equal(t, parcel, parcelMap[parcel.Number])
-		require.Equal(t, parcel.Address, parcelMap[parcel.Number].Address)
-		require.Equal(t, parcel.Client, parcelMap[parcel.Number].Client)
-		require.Equal(t, parcel.CreatedAt, parcelMap[parcel.Number].CreatedAt)
-		require.Equal(t, parcel.Number, parcelMap[parcel.Number].Number)
-		require.Equal(t, parcel.Status, parcelMap[parcel.Number].Status)
 	}
 }
